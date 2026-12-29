@@ -1,4 +1,4 @@
-# 🏦 FEEPAY.ID — Digital Product & PPOB Platform
+#  FEEPAY.ID — Digital Product & PPOB Platform
 
 <div align="center">
 
@@ -19,10 +19,10 @@ Pulsa • Kuota Data • Token PLN • Top Up Game • Voucher Game
 
 ---
 
-## 📑 Daftar Isi
+##  Daftar Isi
 
 - [Gambaran Umum](#-gambaran-umum)
-- [Arsitektur Sistem](#️-arsitektur-sistem)
+- [Arsitektur Sistem](#-arsitektur-sistem)
 - [Stack Teknologi](#-stack-teknologi)
 - [Fitur Lengkap](#-fitur-lengkap)
   - [Katalog Produk Digital](#1--katalog-produk-digital)
@@ -38,10 +38,10 @@ Pulsa • Kuota Data • Token PLN • Top Up Game • Voucher Game
 - [Keamanan Berlapis (10 Layer)](#-keamanan-berlapis-10-layer)
 - [Struktur Endpoint API](#-struktur-endpoint-api)
 - [Alur Transaksi End-to-End](#-alur-transaksi-end-to-end)
-- [Struktur Database](#️-struktur-database)
+- [Struktur Database](#-struktur-database)
 - [Struktur Folder Proyek](#-struktur-folder-proyek)
 - [Panduan Instalasi](#-panduan-instalasi)
-- [Development vs Production](#️-development-vs-production)
+- [Development vs Production](#-development-vs-production)
 - [Auto-Sync Produk](#-jadwal-auto-sync-produk)
 - [Environment Variables](#-environment-variables-lengkap)
 - [Security Best Practices](#-security-best-practices)
@@ -50,7 +50,7 @@ Pulsa • Kuota Data • Token PLN • Top Up Game • Voucher Game
 
 ---
 
-## 🎯 Gambaran Umum
+##  Gambaran Umum
 
 FEEPAY.ID adalah backend REST API untuk platform toko produk digital dan PPOB *(Payment Point Online Bank)*. Sistem menangani **seluruh alur transaksi secara otomatis** — dari pelanggan memilih produk, melakukan pembayaran via berbagai metode Midtrans, hingga produk otomatis dikirim ke Digiflazz dan SN/token dikirim ke email pelanggan — **tanpa intervensi manual dari admin**.
 
@@ -58,30 +58,30 @@ FEEPAY.ID adalah backend REST API untuk platform toko produk digital dan PPOB *(
 
 | Fitur | FEEPAY.ID | Platform biasa |
 |---|:---:|:---:|
-| Harga 100% dari database, tidak bisa dimanipulasi | ✅ | ❌ |
-| Anti order duplikat (Idempotency Key) | ✅ | ❌ |
-| Anti double-processing (Race Condition Guard) | ✅ | ❌ |
-| Admin triple-layer auth (Token + PIN + Secret Path) | ✅ | ❌ |
-| IP Whitelist untuk akses admin | ✅ | ❌ |
-| Webhook signature verification (Midtrans + Digiflazz) | ✅ | ❌ |
-| Email queue dengan auto-retry | ✅ | ❌ |
-| Telegram alert real-time | ✅ | ❌ |
-| Soft delete — data tidak pernah hilang permanen | ✅ | ❌ |
-| Audit trail setiap perubahan status order | ✅ | ❌ |
+| Harga 100% dari database, tidak bisa dimanipulasi |  |  |
+| Anti order duplikat (Idempotency Key) |  |  |
+| Anti double-processing (Race Condition Guard) |  |  |
+| Admin triple-layer auth (Token + PIN + Secret Path) |  |  |
+| IP Whitelist untuk akses admin |  |  |
+| Webhook signature verification (Midtrans + Digiflazz) |  |  |
+| Email queue dengan auto-retry |  |  |
+| Telegram alert real-time |  |  |
+| Soft delete — data tidak pernah hilang permanen |  |  |
+| Audit trail setiap perubahan status order |  |  |
 
 ### Kategori Produk
 
 | Kategori | Contoh | Provider |
 |---|---|---|
-| 📱 **Pulsa** | Telkomsel, XL, Indosat, Tri, Smartfren | Digiflazz |
-| 📶 **Kuota Data** | Paket internet semua operator | Digiflazz |
-| ⚡ **Token PLN** | Token listrik prabayar semua daya | Digiflazz |
-| 🎮 **Top Up Game** | Free Fire, Mobile Legends, Genshin Impact | Digiflazz |
-| 🎟️ **Voucher Game** | Voucher Steam, Google Play, UniPin | Digiflazz |
+|  **Pulsa** | Telkomsel, XL, Indosat, Tri, Smartfren | Digiflazz |
+|  **Kuota Data** | Paket internet semua operator | Digiflazz |
+|  **Token PLN** | Token listrik prabayar semua daya | Digiflazz |
+|  **Top Up Game** | Free Fire, Mobile Legends, Genshin Impact | Digiflazz |
+|  **Voucher Game** | Voucher Steam, Google Play, UniPin | Digiflazz |
 
 ---
 
-## 🛠️ Arsitektur Sistem
+##  Arsitektur Sistem
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -129,7 +129,7 @@ FEEPAY.ID adalah backend REST API untuk platform toko produk digital dan PPOB *(
 
 ---
 
-## 💻 Stack Teknologi
+##  Stack Teknologi
 
 | Layer | Teknologi | Versi | Keterangan |
 |---|---|---|---|
@@ -148,9 +148,9 @@ FEEPAY.ID adalah backend REST API untuk platform toko produk digital dan PPOB *(
 
 ---
 
-## 🔥 Fitur Lengkap
+##  Fitur Lengkap
 
-### 1. 🛒 Katalog Produk Digital
+### 1.  Katalog Produk Digital
 
 Endpoint publik yang menyajikan seluruh produk aktif dengan kemampuan filter kategori. Sistem memisahkan `cost_price` (harga modal dari Digiflazz) dan `selling_price` (harga jual ke pelanggan) — admin dapat mengatur margin keuntungan secara fleksibel.
 
@@ -180,7 +180,7 @@ Saat admin mensinkronkan produk dari Digiflazz, sistem cerdas melindungi harga y
 
 ---
 
-### 2. 💳 Integrasi Midtrans (Payment Gateway)
+### 2.  Integrasi Midtrans (Payment Gateway)
 
 Mendukung seluruh metode pembayaran populer Indonesia melalui satu integrasi Midtrans Snap:
 
@@ -243,7 +243,7 @@ if ($paymentType === 'bank_transfer' && isset($notificationData['va_numbers'][0]
 
 ---
 
-### 3. ⚡ Integrasi Digiflazz (PPOB Provider)
+### 3.  Integrasi Digiflazz (PPOB Provider)
 
 Digiflazz adalah provider PPOB yang mengeksekusi pengiriman produk digital setelah pembayaran terkonfirmasi.
 
@@ -286,11 +286,11 @@ Sistem akan query status langsung ke Digiflazz API dan update order accordingly.
 
 ---
 
-### 4. 🖥️ Dashboard Admin
+### 4.  Dashboard Admin
 
 Panel admin yang komprehensif, diproteksi dengan sistem keamanan tiga lapis. Setiap akses wajib menyertakan: **Bearer Token + X-Admin-PIN + Secret Path**.
 
-#### 📊 Statistik & Monitoring
+####  Statistik & Monitoring
 
 ```json
 GET /api/admin/{secret}/dashboard/stats?start_date=2026-01-01&end_date=2026-03-31
@@ -313,7 +313,7 @@ Response:
 
 Filter tanggal opsional — jika tidak disertakan, menampilkan statistik all-time.
 
-#### 📦 Manajemen Order
+####  Manajemen Order
 
 **Daftar order dengan histori status:**
 ```json
@@ -344,7 +344,7 @@ Admin dapat mengonfirmasi ulang order pending secara manual via:
 POST /api/admin/{secret}/orders/{id}/confirm
 ```
 
-#### 🛍️ Manajemen Produk
+####  Manajemen Produk
 
 **Bulk Update Margin** — Update harga jual seluruh produk sekaligus:
 ```
@@ -368,7 +368,7 @@ Body: { "category": "Pulsa" }   ← opsional
 
 ---
 
-### 5. 📋 Cek Status Order Tanpa Login
+### 5.  Cek Status Order Tanpa Login
 
 Sistem ini tidak menggunakan login pelanggan. Pelanggan dapat mengecek status ordernya kapan saja hanya dengan Order ID dan email — sistem memverifikasi kepemilikan sebelum menampilkan data:
 
@@ -388,7 +388,7 @@ Response menyertakan seluruh field Midtrans (nomor VA, payment type, status pemb
 
 ---
 
-### 6. 🎫 Sistem Support Tiket
+### 6.  Sistem Support Tiket
 
 Pelanggan dapat mengirim pesan bantuan melalui platform pilihan:
 
@@ -411,7 +411,7 @@ Body: {
 
 ---
 
-### 7. 📧 Email Notifikasi Otomatis
+### 7.  Email Notifikasi Otomatis
 
 Pelanggan menerima email otomatis untuk dua kondisi:
 
@@ -453,13 +453,13 @@ if (str_contains($r, 'saldo') || str_contains($r, 'balance')) {
 
 ---
 
-### 8. 📡 Telegram Admin Alerts Real-Time
+### 8.  Telegram Admin Alerts Real-Time
 
 Setiap event penting langsung dikirim ke Telegram admin. Sistem menggunakan `TelegramService::notify()` sebagai static helper:
 
-#### 📦 Order Dikirim ke Digiflazz
+####  Order Dikirim ke Digiflazz
 ```
-📦 ORDER DIKIRIM KE DIGIFLAZZ
+ ORDER DIKIRIM KE DIGIFLAZZ
 ----------------------------------
 Order ID: #FPJGGPQ8M7NTBV
 Produk: Pulsa Telkomsel 50.000
@@ -469,9 +469,9 @@ Nominal: Rp 52.000
 Menunggu konfirmasi provider...
 ```
 
-#### ✅ Transaksi Sukses
+####  Transaksi Sukses
 ```
-✅ NOTIFIKASI TRANSAKSI FEEPAY
+ NOTIFIKASI TRANSAKSI FEEPAY
 ----------------------------------
 Status: SUKSES
 Produk: Token PLN 100.000
@@ -483,9 +483,9 @@ SN: 1234567890123456789012
 Laporan otomatis sistem FEEPAY.ID
 ```
 
-#### ❌ Transaksi Gagal
+####  Transaksi Gagal
 ```
-❌ NOTIFIKASI TRANSAKSI FEEPAY
+ NOTIFIKASI TRANSAKSI FEEPAY
 ----------------------------------
 Status: GAGAL
 Produk: Pulsa XL 25.000
@@ -496,9 +496,9 @@ Alasan: Nomor tujuan tidak valid
 ----------------------------------
 ```
 
-#### ⚠️ Digiflazz Reject Order
+####  Digiflazz Reject Order
 ```
-⚠️ TRANSAKSI GAGAL
+ TRANSAKSI GAGAL
 ----------------------------------
 Order ID: #FPABCDEFGHIJ
 Produk: Pulsa Telkomsel 100.000
@@ -508,23 +508,23 @@ Pesan: Saldo tidak mencukupi
 Cek saldo Digiflazz!
 ```
 
-#### 🚨 System Error
+####  System Error
 ```
-🚨 SYSTEM ERROR: Gagal konfirmasi order #123.
+ SYSTEM ERROR: Gagal konfirmasi order #123.
 ```
 
-#### 💸 Saldo Digiflazz Menipis (< Rp 100.000)
+####  Saldo Digiflazz Menipis (< Rp 100.000)
 ```
-💸 WARNING: SALDO TIPIS!
+ WARNING: SALDO TIPIS!
 ----------------------------------
 Sisa Saldo: Rp 87.500
 ----------------------------------
 Segera Top Up saldo Digiflazz!
 ```
 
-#### 🔔 Support Tiket Masuk
+####  Support Tiket Masuk
 ```
-🔔 SUPPORT MESSAGE BARU - FEEPAY.ID
+ SUPPORT MESSAGE BARU - FEEPAY.ID
 
 Ticket: SUP000017
 Nama: Budi Santoso
@@ -539,7 +539,7 @@ Waktu: 01 Mar 2026 16:38 WIB
 
 ---
 
-### 9. 🔁 Idempotency — Anti Order Duplikat
+### 9.  Idempotency — Anti Order Duplikat
 
 Masalah umum: pelanggan klik tombol "Beli" dua kali karena loading lambat → dua order terbuat → dua kali bayar.
 
@@ -567,7 +567,7 @@ Hanya data minimal (non-sensitif) yang disimpan di cache: order_id, product_name
 
 ---
 
-### 10. ⚙️ Queue Worker (Background Jobs)
+### 10.  Queue Worker (Background Jobs)
 
 Sistem menggunakan database queue dengan **2 worker instance** yang dikelola Supervisor. Konfigurasi:
 
@@ -593,7 +593,7 @@ supervisorctl status
 
 ---
 
-## 🔐 Keamanan Berlapis (10 Layer)
+##  Keamanan Berlapis (10 Layer)
 
 FEEPAY.ID menerapkan prinsip *Defense in Depth* — setiap layer independen, sehingga jika satu layer berhasil ditembus, layer berikutnya masih melindungi sistem.
 
@@ -864,9 +864,9 @@ Config::$is3ds       = true; // Wajib 3DS untuk kartu kredit
 
 ---
 
-## 📂 Struktur Endpoint API
+##  Struktur Endpoint API
 
-### 🌐 Public Endpoints
+###  Public Endpoints
 
 | Method | Endpoint | Fungsi | Rate Limit |
 |---|---|---|---|
@@ -882,7 +882,7 @@ Config::$is3ds       = true; // Wajib 3DS untuk kartu kredit
 | `GET` | `/api/support/contacts` | Info kontak support | 5/menit |
 | `POST` | `/api/admin/login` | Login admin | 5/menit |
 
-### 🔑 Admin Endpoints — Token Only
+###  Admin Endpoints — Token Only
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
@@ -890,7 +890,7 @@ Config::$is3ds       = true; // Wajib 3DS untuk kartu kredit
 | `GET` | `/api/admin/me` | Data admin yang sedang login |
 | `POST` | `/api/admin/refresh` | Refresh token (hapus lama, buat baru) |
 
-### 🛡️ Admin Endpoints — Token + PIN + Secret Path
+###  Admin Endpoints — Token + PIN + Secret Path
 
 > Semua endpoint berikut memerlukan:
 > - Header `Authorization: Bearer {token}`
@@ -911,7 +911,7 @@ Config::$is3ds       = true; // Wajib 3DS untuk kartu kredit
 
 ---
 
-## 🔄 Alur Transaksi End-to-End
+##  Alur Transaksi End-to-End
 
 Berikut adalah alur lengkap dari pelanggan order hingga SN diterima:
 
@@ -950,7 +950,7 @@ Berikut adalah alur lengkap dari pelanggan order hingga SN diterima:
 │     → lockForUpdate() cegah double-send                             │
 │     → confirmed_at diset sebelum API call                           │
 │     → purchaseProduct() dipanggil                                   │
-│     → Telegram alert: "📦 Order dikirim ke Digiflazz"              │
+│     → Telegram alert: " Order dikirim ke Digiflazz"              │
 │     ↓                                                               │
 │  7. Digiflazz proses & kirim callback                               │
 │     POST /api/callback/digiflazz                                    │
@@ -959,7 +959,7 @@ Berikut adalah alur lengkap dari pelanggan order hingga SN diterima:
 │     → Jika status Sukses:                                           │
 │       → SN disimpan ke order                                        │
 │       → Status order → SUCCESS                                      │
-│       → Telegram alert: "✅ Transaksi sukses"                       │
+│       → Telegram alert: " Transaksi sukses"                       │
 │       → SendOrderSuccessEmail::dispatch() → masuk queue             │
 │     ↓                                                               │
 │  8. Queue Worker kirim email ke pelanggan                           │
@@ -974,7 +974,7 @@ Berikut adalah alur lengkap dari pelanggan order hingga SN diterima:
 
 ---
 
-## 🗄️ Struktur Database
+##  Struktur Database
 
 ### Tabel `products`
 
@@ -1069,7 +1069,7 @@ Tabel khusus admin. Diisi via seeder dari nilai `.env`.
 
 ---
 
-## 📁 Struktur Folder Proyek
+##  Struktur Folder Proyek
 
 ```
 backend-FEEPAY.ID/
@@ -1167,7 +1167,7 @@ backend-FEEPAY.ID/
 
 ---
 
-## 🚀 Panduan Instalasi
+##  Panduan Instalasi
 
 ### Prasyarat
 
@@ -1342,7 +1342,7 @@ php artisan digiflazz:sync
 
 ---
 
-## 🖥️ Development vs Production
+##  Development vs Production
 
 ### Mode Development — 5 Terminal
 
@@ -1373,7 +1373,7 @@ php artisan queue:work
 | Webhook | ngrok tunnel | Domain HTTPS langsung |
 | Scheduler | `php artisan schedule:work` | Crontab `* * * * *` |
 | Queue | Terminal manual | Supervisor (2 worker, auto-restart) |
-| Debug | `APP_DEBUG=true` | `APP_DEBUG=false` ⚠️ |
+| Debug | `APP_DEBUG=true` | `APP_DEBUG=false`  |
 | Log level | `debug` | `error` |
 | HTTPS | Opsional | Wajib (diforce redirect) |
 
@@ -1385,25 +1385,25 @@ Simpan sebagai `/var/www/feepay/deploy.sh`:
 #!/bin/bash
 set -e
 
-echo "🚀 Starting deployment..."
+echo " Starting deployment..."
 
 cd /var/www/feepay
 
 git pull origin main
 
-echo "📦 Clearing cache..."
+echo " Clearing cache..."
 php artisan config:clear
 php artisan cache:clear
 php artisan route:clear
 php artisan view:clear
 
-echo "🔄 Running migrations..."
+echo " Running migrations..."
 php artisan migrate --force
 
-echo "⚙️ Restarting workers..."
+echo " Restarting workers..."
 supervisorctl restart feepay-worker:*
 
-echo "✅ Deployment complete!"
+echo " Deployment complete!"
 supervisorctl status feepay-worker:*
 ```
 
@@ -1414,7 +1414,7 @@ bash deploy.sh
 
 ---
 
-## 🔄 Jadwal Auto-Sync Produk
+##  Jadwal Auto-Sync Produk
 
 Produk dari Digiflazz disinkronkan **4x sehari** secara otomatis via Laravel Scheduler:
 
@@ -1455,7 +1455,7 @@ Body: { "category": "Pulsa" }   ← opsional
 
 ---
 
-## 🔧 Environment Variables Lengkap
+##  Environment Variables Lengkap
 
 ```env
 # ═══════════════════════════════════════════════════════════
@@ -1571,7 +1571,7 @@ LOG_LEVEL=error                                    # Di production: hanya error,
 
 ---
 
-## 🛡️ Security Best Practices
+##  Security Best Practices
 
 ### ① Wajib Set Sebelum Deploy ke Production
 
@@ -1641,9 +1641,9 @@ grep "IP ASING" /var/www/feepay/storage/logs/laravel.log
 
 ---
 
-## 🔍 Troubleshooting
+##  Troubleshooting
 
-### ❌ Webhook Midtrans tidak masuk
+###  Webhook Midtrans tidak masuk
 
 ```bash
 # Cek log
@@ -1657,7 +1657,7 @@ grep "Midtrans webhook" /var/www/feepay/storage/logs/laravel.log
 
 ---
 
-### ❌ Email tidak terkirim
+###  Email tidak terkirim
 
 ```bash
 # Cek queue worker jalan
@@ -1675,7 +1675,7 @@ grep "SendOrderSuccessEmail" /var/www/feepay/storage/logs/laravel.log
 
 ---
 
-### ❌ Order stuck di "processing"
+###  Order stuck di "processing"
 
 ```bash
 # Sinkronisasi manual via admin endpoint
@@ -1687,7 +1687,7 @@ grep "Digiflazz callback" /var/www/feepay/storage/logs/laravel.log
 
 ---
 
-### ❌ git pull gagal karena perubahan lokal
+###  git pull gagal karena perubahan lokal
 
 ```bash
 git stash
@@ -1698,7 +1698,7 @@ supervisorctl restart feepay-worker:*
 
 ---
 
-### ❌ git push error SSL (Windows)
+###  git push error SSL (Windows)
 
 ```bash
 git config --global http.sslBackend openssl
@@ -1708,7 +1708,7 @@ git config --global http.sslVerify true
 
 ---
 
-### ❌ Admin tidak bisa akses dashboard
+###  Admin tidak bisa akses dashboard
 
 ```bash
 # Cek IP whitelist
@@ -1722,7 +1722,7 @@ php artisan config:clear
 
 ---
 
-## 📞 Kontak Pengembang
+##  Kontak Pengembang
 
 <div align="center">
 
@@ -1731,10 +1731,10 @@ php artisan config:clear
 
 | Platform | Kontak |
 |---|---|
-| 💬 **Telegram** | [@FEE999888](https://t.me/FEE999888) |
-| 📧 **Email** | fetrusmeilanoilham@gmail.com |
-| 🐙 **GitHub** | [fetrusmeilanoilhamsyah](https://github.com/fetrusmeilanoilhamsyah) |
-| 🌐 **Website** | [feepay.web.id](https://feepay.web.id) |
+|  **Telegram** | [@FEE999888](https://t.me/FEE999888) |
+|  **Email** | fetrusmeilanoilham@gmail.com |
+|  **GitHub** | [fetrusmeilanoilhamsyah](https://github.com/fetrusmeilanoilhamsyah) |
+|  **Website** | [feepay.web.id](https://feepay.web.id) |
 
 ---
 
@@ -1742,7 +1742,7 @@ php artisan config:clear
 
 **FEEPAY.ID** — Solusi Digital Marketplace & PPOB Terpercaya
 
-*Dibuat dengan ❤️ dan 20+ jam debug oleh Fetrus Meilano Ilhamsyah*
+*Dibuat dengan  dan 20+ jam debug oleh Fetrus Meilano Ilhamsyah*
 
 ![Visitor](https://img.shields.io/badge/Project%20Type-Production%20Backend-16a34a?style=flat-square)
 ![Made with](https://img.shields.io/badge/Made%20with-Laravel%2011-FF2D20?style=flat-square&logo=laravel)
